@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuestra Historia ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: #5a2a2a;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 38px;
+        }
+
+        h2 {
+            font-weight: normal;
+            margin-top: -10px;
+        }
+
+        p {
+            font-size: 20px;
+            width: 85%;
+            margin: 20px auto;
+            line-height: 1.7;
+        }
+
+        .conclusion {
+            font-size: 22px;
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: #ff4d6d;
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #ff1e4d;
+        }
+
+        .foto {
+            width: 260px;
+            border-radius: 15px;
+            margin: 15px auto;
+            display: block;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .foto:hover {
+            transform: scale(1.05);
+        }
+
+        .final {
+            font-size: 34px;
+            margin: 60px 20px 100px;
+            font-weight: bold;
+            animation: aparecer 3s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        .snoopy {
+            width: 40px;
+            vertical-align: middle;
+            margin-left: 10px;
+        }
+
+        @keyframes aparecer {
+            to { opacity: 1; }
+        }
+
+        /* SNOOPYS CAYENDO */
+        .falling-snoopy {
+            position: fixed;
+            top: -60px;
+            width: 35px;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💕 Nuestra Historia de Amor, Josué & Fio 💕</h1>
+    <h2>10/09/2025 ❤️</h2>
+
+    <button onclick="document.getElementById('musica').play()">
+        🎵 Toca aquí para escuchar nuestra canción
+    </button>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <p>
+        Todo comenzó en un lugar donde ninguno imaginaba que encontraría algo tan especial este dicho lugar es la UPEPS mientras que Fio se queria ir y regresar a su antiguo colegio y por otro lado Josue no buscaba amor en ese momento pero...
+        Entre bromas, jodas y risas, Josué y Fio empezaron a hablar cada vez más.
+        Lo que parecía solo juego, poco a poco fue encendiendo una pequeña llamita de atracción.
+    </p>
+
+    <img src="foto1.jpg" class="foto">
+
+    <p>
+        Entre miradas, chistes y momentos compartidos, esa chispa creció sin que se dieran cuenta.
+        Ya no era solo molestarse era querer pasar más tiempo juntos, buscar cualquier excusa para hablar
+        y sentir algo muy bonito cada vez que estaban cerca o juntos.
+    </p>
+
+    <img src="foto2.jpg" class="foto">
+
+    <p>
+        Cuando menos lo esperaban, lo que empezó como una amistad llena de bromas
+        se convirtió en algo más fuerte, más sincero y más especial.
+        Empezaron a construir recuerdos que hoy significan tanto para los dos.
+    </p>
+
+    <img src="foto3.jpg" class="foto">
+
+    <p>
+        Desde aquel 10/09/2025, sus días cambiaron.
+        Llegaron los abrazos largos, las risas sin razón y esa sensación bonita de saber
+        que tenían a alguien especial con quien compartir la vida.
+    </p>
+
+    <img src="foto4.jpg" class="foto">
+
+    <p>
+        A su lado, aprendieron que el amor también vive en los pequeños detalles:
+        en una mirada, en una risa, en un mensaje inesperado,
+        y en cada instante en el que están juntos siendo ustedes mismos.
+    </p>
+
+    <img src="foto5.jpg" class="foto">
+
+    <p>
+        Hoy, cinco meses después, su historia sigue creciendo,
+        más fuerte, más bonita y llena de momentos que guardan en el corazón.
+    </p>
+
+    <img src="foto6.jpg" class="foto">
+
+    <p class="conclusion">
+        Y si algo han aprendido en este tiempo, es que no importa dónde estén ni lo que pase alrededor,
+        mientras estén juntos, todo vale la pena. Porque su amor se volvió hogar, refugio y felicidad en una sola persona.
+    </p>
+
+    <div class="final">
+        Te amo mucho con todo el amor del universo, eres el amor de mi vida, mi reina hermosa ❤️
+        <img src="snoopy.png" class="snoopy">
+    </div>
+
+    <script>
+        function crearSnoopy() {
+            const snoopy = document.createElement("img");
+            snoopy.src = "snoopy.png";
+            snoopy.classList.add("falling-snoopy");
+            snoopy.style.left = Math.random() * 100 + "vw";
+            snoopy.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(snoopy);
+
+            setTimeout(() => snoopy.remove(), 6000);
+        }
+
+        setInterval(crearSnoopy, 400);
+    </script>
+
+</body>
+</html>
